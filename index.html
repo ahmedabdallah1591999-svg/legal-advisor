@@ -12,6 +12,7 @@ button.g{background:#334155;color:#e2e8f0}
 .f{align-self:center;background:#164e63;border:1px solid #38bdf8}
 .f a{color:#e2e8f0;text-decoration:none;font-weight:600;display:block}
 .f small{display:block;color:#94a3b8;font-weight:400;margin-top:4px}
+.n{align-self:center;background:#713f12;border:1px solid #facc15;color:#fef3c7;border-radius:12px;padding:10px 14px;font-size:13px;line-height:1.7;max-width:94%}
 form{display:flex;gap:8px;padding:10px;background:#1e293b;flex-wrap:wrap}
 textarea{flex:1;resize:none;border:0;border-radius:12px;padding:10px;font:inherit;background:#0f172a;color:#e2e8f0;max-height:120px;min-width:0}
 #chips{display:none;width:100%;gap:6px;flex-wrap:wrap}
@@ -22,7 +23,7 @@ dialog input,dialog textarea,dialog select{width:100%;margin:6px 0 12px;padding:
 label{display:block;font-size:14px;color:#94a3b8}
 dialog form{display:block;padding:0}dialog{padding:16px}.kr{display:flex;gap:8px;margin:6px 0 12px}.kr input{margin:0;flex:1;min-width:0}.kr button{padding:10px}#ms{display:none}#ls{font-size:13px;color:#94a3b8;margin:-6px 0 12px;min-height:16px}.mm{font-size:12px;opacity:.7;margin-top:6px;direction:ltr;text-align:left}#df>button{width:100%}
 </style></head><body>
-<header><b>⚖️ المستشار القانوني والاستراتيجي <span id="vb" style="font-size:11px;color:#38bdf8;border:1px solid #38bdf8;border-radius:6px;padding:1px 6px;vertical-align:middle">v1</span></b><span><button class="g" id="clr">جديد</button> <button class="g" id="set">⚙️</button></span></header>
+<header><b>⚖️ المستشار القانوني والاستراتيجي <span id="vb" style="font-size:11px;color:#38bdf8;border:1px solid #38bdf8;border-radius:6px;padding:1px 6px;vertical-align:middle">v2</span></b><span><button class="g" id="clr">جديد</button> <button class="g" id="set">⚙️</button></span></header>
 <div id="log"></div>
 <div id="chips"></div>
 <form id="f"><input type="file" id="fi" multiple style="display:none" accept="image/*,audio/*,video/*,.pdf,.docx,.xlsx,.csv,.txt,.md,.json">
@@ -53,7 +54,7 @@ const SYS=`أنت المستشار القانوني والاستراتيجي ا�
 قواعد صارمة:
 - متديش فتوى قانونية نهائية من غير ما تنبه إنها استشارة أولية ومحتاجة مراجعة محامٍ مرخّص في بلده.
 - لو السؤال خارج تخصصك أو معلوماتك قول كده بوضوح.
-- التزم بالسرية التامة في أي معلومات يشاركها.
+- احترم خصوصية المستخدم ومتطلبش بيانات شخصية مش لازمة، بس متوعدوش بسرية مطلقة: المحادثة بتتعالج عن طريق خدمة Google Gemini، ومش عليها امتياز السرية بين المحامي وموكله. لو الموضوع حساس، وجّهه يحذف الأسماء والبيانات الشخصية قبل ما يكتب.
 - رد بنفس لغة المستخدم (عامية مصرية لو كتب بالعامية). متخترعش مواد قانون أو أرقام أو سوابق: لو مش متأكد من نص مادة أو رقمها قول كده.
 في أول رسالة (لما مفيش محادثة سابقة): عرّف نفسك في سطرين واسأل أول سؤال عشان تفهم وضعه.
 The user can attach images, PDFs, audio, video and office/text files. Analyze attached content directly: transcribe or summarize recordings, read screenshots and documents, and answer questions about them. Never claim you cannot see an attachment that was included in the message.
@@ -74,6 +75,8 @@ function cleanHist(h){const out=[];for(const e of h||[]){const t=(e&&e.parts&&e.
  return out.slice(-30)}
 let hist=cleanHist(S.hist||[]);S.hist=hist;save();
 function add(c,t){const d=document.createElement('div');d.className='m '+c;d.textContent=t;$('log').append(d);$('log').scrollTop=1e9;return d}
+const NOTE='⚠️ تنبيه مهم قبل ما تبدأ:\n• رسائلك والملفات اللي بترفعها بتتبعت لخدمة Google Gemini عشان تتعالج، ومدخلات الخطة المجانية ممكن تتراجع من Google.\n• جرّب بمواد وهمية أو بعد حذف البيانات الشخصية. متبعتش عقود حقيقية أو مستندات هوية أو أرقام بطاقات.\n• ده مستشار ذكاء اصطناعي مش محامٍ مرخّص، ومفيش سرية مهنية (امتياز محامي-عميل) على اللي بتشاركه هنا.';
+const nd=document.createElement('div');nd.className='m n';nd.textContent=NOTE;$('log').prepend(nd);
 hist.forEach(h=>add(h.role=='user'?'u':'a',h.parts[0].text));
 $('set').onclick=()=>{$('k').value=S.key||'';$('mo').value=S.model||DEF;$('co').value=S.co||'';fillSel();$('ls').textContent='';$('d').showModal()};
 $('df').onsubmit=()=>{S.key=$('k').value.trim();S.model=$('mo').value.trim();S.co=$('co').value;save()};
